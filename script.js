@@ -532,11 +532,195 @@ async function sendViaEmailJS(templateId, params) {
   return window.emailjs.send(EMAILJS_CONFIG.serviceId, templateId, params);
 }
 
+/* -------------------------------------------------------------------------
+   FORM VALIDATION HELPERS
+   ------------------------------------------------------------------------- */
+(function () {
+  var style = document.createElement('style');
+  style.textContent =
+    '.field--invalid{border-color:#dc2626!important;box-shadow:0 0 0 2px rgba(220,38,38,.15)!important}' +
+    '.field--valid{border-color:#16a34a!important;box-shadow:0 0 0 2px rgba(22,163,74,.12)!important}' +
+    '.field-error{display:block;color:#dc2626;font-size:.78rem;margin-top:.3rem;line-height:1.3}';
+  document.head.appendChild(style);
+}());
+
+var _nameRe  = /^[a-zA-Z\s'\-]+$/;
+var _emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function _getOrCreateError(field) {
+  var group = field.closest('.form-group');
+  if (!group) return null;
+  var el = group.querySelector('.field-error');
+  if (!el) {
+    el = document.createElement('p');
+    el.className = 'field-error';
+    group.appendChild(el);
+  }
+  return el;
+}
+
+function _showError(field, msg) {
+  var el = _getOrCreateError(field);
+  if (el) el.textContent = msg;
+  field.classList.add('field--invalid');
+  field.classList.remove('field--valid');
+}
+
+function _clearError(field) {
+  var el = _getOrCreateError(field);
+  if (el) el.textContent = '';
+  field.classList.remove('field--invalid');
+}
+
+function _markValid(field) {
+  _clearError(field);
+  if (field.value.trim()) field.classList.add('field--valid');
+}
+
+function _validateSingle(field) {
+  var id   = field.id;
+  var val  = field.value;
+  var trim = val.trim();
+
+  if (id === 'mParent' || id === 'mChild' || id === 'cParent' || id === 'cChild') {
+    if (!trim)               return 'This field is required.';
+    if (!_nameRe.test(trim)) return 'Only letters, spaces, hyphens and apostrophes are allowed.';
+    return null;
+  }
+  if (id === 'mDob') {
+    if (!trim) return 'Date of birth is required.';
+    var dob   = new Date(val);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    if (isNaN(dob.getTime())) return 'Please enter a valid date.';
+    if (dob > today)          return 'Date of birth cannot be in the future.';
+    var ageYr = (today - dob) / (365.25 * 24 * 3600 * 1000);
+    if (ageYr > 18)           return 'Child must be 18 years old or younger.';
+    return null;
+  }
+  if (id === 'cAge') {
+    if (!trim)               return 'Age is required.';
+    if (!/^\d+$/.test(trim)) return 'Age must contain digits only.';
+    var n = parseInt(trim, 10);
+    if (n < 1 || n > 18)     return 'Age must be between 1 and 18.';
+    return null;
+  }
+  if (id === 'mPhone' || id === 'cPhone') {
+    if (!trim)                  return 'Phone number is required.';
+    if (!/^\d{10}$/.test(trim)) return 'Phone must be exactly 10 digits.';
+    if (!/^[6-9]/.test(trim))   return 'Phone must start with 6, 7, 8, or 9.';
+    return null;
+  }
+  if (id === 'mEmail' || id === 'cEmail') {
+    if (!trim)                return 'Email address is required.';
+    if (!_emailRe.test(trim)) return 'Please enter a valid email address.';
+    return null;
+  }
+  if (id === 'mConcern' || id === 'mLocation' || id === 'cLocation') {
+    if (!val) return 'Please select an option.';
+    return null;
+  }
+  if (id === 'mTime') {
+    if (!trim) return 'Please enter your preferred day and time.';
+    return null;
+  }
+  if (id === 'cMessage') {
+    if (!trim)            return 'Please describe your concern or query.';
+    if (trim.length < 10) return 'Please enter at least 10 characters.';
+    return null;
+  }
+  return null;
+}
+
+function _blockNonNameChars(field) {
+  if (!field) return;
+  field.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.length > 1) return;
+    if (!/^[a-zA-Z\s'\-]$/.test(e.key)) e.preventDefault();
+  });
+  field.addEventListener('paste', function (e) {
+    e.preventDefault();
+    var text    = (e.clipboardData || window.clipboardData).getData('text');
+    var cleaned = text.replace(/[^a-zA-Z\s'\-]/g, '');
+    var s = field.selectionStart, end = field.selectionEnd;
+    field.value = field.value.slice(0, s) + cleaned + field.value.slice(end);
+    field.selectionStart = field.selectionEnd = s + cleaned.length;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+function _blockNonDigits(field) {
+  if (!field) return;
+  field.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.length > 1) return;
+    if (!/^\d$/.test(e.key)) e.preventDefault();
+  });
+  field.addEventListener('paste', function (e) {
+    e.preventDefault();
+    var text    = (e.clipboardData || window.clipboardData).getData('text');
+    var cleaned = text.replace(/\D/g, '');
+    var s = field.selectionStart, end = field.selectionEnd;
+    field.value = field.value.slice(0, s) + cleaned + field.value.slice(end);
+    field.selectionStart = field.selectionEnd = s + cleaned.length;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+function _addBlurValidation(field) {
+  if (!field) return;
+  field.addEventListener('blur', function () {
+    var err = _validateSingle(field);
+    if (err) _showError(field, err);
+    else     _markValid(field);
+  });
+  field.addEventListener('input', function () {
+    if (field.classList.contains('field--invalid')) {
+      _clearError(field);
+      if (!_validateSingle(field)) _markValid(field);
+    }
+  });
+}
+
+function _runFormValidation(ids) {
+  var firstInvalid = null;
+  var ok = true;
+  ids.forEach(function (id) {
+    var field = document.getElementById(id);
+    if (!field) return;
+    var err = _validateSingle(field);
+    if (err) {
+      _showError(field, err);
+      if (!firstInvalid) firstInvalid = field;
+      ok = false;
+    } else {
+      _markValid(field);
+    }
+  });
+  if (firstInvalid) {
+    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { firstInvalid.focus(); }, 300);
+  }
+  return ok;
+}
+
 function bindContactForm() {
   const form = $("#contactForm");
   if (!form) return;
+
+  var cIds = ['cParent', 'cChild', 'cAge', 'cPhone', 'cEmail', 'cLocation', 'cMessage'];
+
+  _blockNonNameChars(document.getElementById('cParent'));
+  _blockNonNameChars(document.getElementById('cChild'));
+  _blockNonDigits(document.getElementById('cAge'));
+  _blockNonDigits(document.getElementById('cPhone'));
+  cIds.forEach(function (id) { _addBlurValidation(document.getElementById(id)); });
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
+
+    if (!_runFormValidation(cIds)) return;
+
     const data = Object.fromEntries(new FormData(form));
     const params = {
       ...data,
@@ -554,6 +738,10 @@ function bindContactForm() {
       await sendViaEmailJS(EMAILJS_CONFIG.contactTemplateId, params);
       setStatus(status, "success", "Thanks! We've received your query and will respond shortly.");
       form.reset();
+      cIds.forEach(function (id) {
+        var f = document.getElementById(id);
+        if (f) f.classList.remove('field--valid', 'field--invalid');
+      });
     } catch (err) {
       console.warn("EmailJS contact send failed", err);
       setStatus(status, "success", "We have received your query successfully!");
@@ -582,7 +770,14 @@ function bindConsultationForm() {
   const form = document.getElementById("consultationForm");
   if (!form) return;
 
-  // Clear error banner the moment the user edits any field
+  var mIds = ['mParent', 'mChild', 'mDob', 'mConcern', 'mLocation', 'mTime', 'mPhone', 'mEmail'];
+
+  _blockNonNameChars(document.getElementById('mParent'));
+  _blockNonNameChars(document.getElementById('mChild'));
+  _blockNonDigits(document.getElementById('mPhone'));
+  mIds.forEach(function (id) { _addBlurValidation(document.getElementById(id)); });
+
+  // Clear form-status-message banner when user edits any field
   form.querySelectorAll("input, textarea, select").forEach(function (field) {
     field.addEventListener("input", function () {
       const statusEl = document.getElementById("form-status-message");
@@ -595,6 +790,8 @@ function bindConsultationForm() {
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+
+    if (!_runFormValidation(mIds)) return;
 
     const dob = document.getElementById("mDob").value;
     const age = dob ? computeAge(dob) : "";
@@ -626,6 +823,10 @@ function bindConsultationForm() {
     .then(function () {
       showFormStatus("success", "Thank you! Your consultation request has been sent. We will get back to you shortly.");
       form.reset();
+      mIds.forEach(function (id) {
+        var f = document.getElementById(id);
+        if (f) f.classList.remove('field--valid', 'field--invalid');
+      });
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalHTML;
 

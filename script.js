@@ -53,12 +53,12 @@ window.DATA_CONFIG = {
     {
       name: "Manikonda",
       address: "Survey No. 88, Manikonda Main Road, Hyderabad, Telangana 500089",
-      mapsUrl: "https://maps.google.com/?q=Lucky+Kids+Learning+Center+Manikonda+Hyderabad"
+      mapsUrl: "https://www.google.com/maps/place/Havya's+Marvel+Residency/@17.3876578,78.3643584,16z/data=!3m1!4b1!4m6!3m5!1s0x3bcb956968460a23:0x749fd0f27c56c92c!8m2!3d17.3876578!4d78.3643584!16s%2Fg%2F11kr9jphpv?entry=ttu&g_ep=EgoyMDI2MDYwOS4wIKXMDSoASAFQAw%3D%3D"
     },
     {
       name: "Nagaram",
       address: "Nagaram, Keesara Mandal, Medchal District, Hyderabad, Telangana 500083",
-      mapsUrl: "https://maps.google.com/?q=Lucky+Kids+Learning+Center+Nagaram+Hyderabad"
+      mapsUrl: "https://www.google.com/maps/search/Smiles+Foundation+Plot+234+Satyanarayana+Colony+Nagaram+Keesara/@17.4399014,78.5340893,11z?entry=s&sa=X&ved=1t%3A199789"
     }
   ],
 

@@ -714,7 +714,7 @@
           © <span id="footerYear"></span> Lucky Kids Learning Center · All rights reserved.
         </div>
         <div>
-          Empowering Every Child's Journey · <span class="footer__hidden" id="adminTrigger">Admin</span>
+          Empowering Every Child's Journey
         </div>
       </div>
     </div>
@@ -818,72 +818,7 @@
     </div>
   </div>
 
-  <!-- ============================================================ ADMIN PANEL -->
-  <div class="admin" id="admin" role="dialog" aria-modal="true" aria-label="Admin panel">
-    <!-- Login screen -->
-    <div class="admin__login" id="adminLogin">
-      <div class="admin__login-mark"><i class="ph-fill ph-lock-key"></i></div>
-      <h2>Admin Access</h2>
-      <p>Enter the admin password to manage site content.</p>
-      <form id="adminLoginForm">
-        <input class="form-input" id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
-        <button type="submit" class="btn btn--primary" style="margin-top: 1rem; width: 100%; justify-content: center;">
-          Sign In <i class="ph ph-sign-in arrow"></i>
-        </button>
-        <button type="button" class="btn btn--ghost" id="adminLoginCancel" style="margin-top: 0.6rem; width: 100%; justify-content: center;">
-          Cancel
-        </button>
-      </form>
-      <p id="adminLoginError" style="color: var(--color-danger); font-size: var(--text-sm); margin-top: 1rem; display: none;">
-        Incorrect password. Please try again.
-      </p>
-    </div>
-
-    <!-- Dashboard (hidden until login) -->
-    <div id="adminDashboard" style="display: none; flex-direction: column; flex: 1;">
-      <header class="admin__header">
-        <div class="admin__brand">
-          <div class="admin__brand-mark"><i class="ph-fill ph-gear-six"></i></div>
-          <div>
-            <div class="admin__brand-text">Lucky Kids CMS</div>
-            <div class="admin__brand-tag">Content Management</div>
-          </div>
-        </div>
-        <div class="admin__actions">
-          <a class="admin__btn" href="#home" data-close-admin>
-            <i class="ph ph-arrow-square-out"></i> View Site
-          </a>
-          <button class="admin__btn admin__btn--danger" id="adminLogoutBtn">
-            <i class="ph ph-sign-out"></i> Logout
-          </button>
-        </div>
-      </header>
-
-      <div class="admin__body">
-        <aside class="admin__sidebar">
-          <button class="admin__nav-item is-active" data-admin-pane="submissions">
-            <i class="ph ph-envelope-open"></i> Submissions
-          </button>
-          <button class="admin__nav-item" data-admin-pane="settings">
-            <i class="ph ph-sliders-horizontal"></i> Site Settings
-          </button>
-          <button class="admin__nav-item" data-admin-pane="guide">
-            <i class="ph ph-info"></i> Setup Guide
-          </button>
-        </aside>
-
-        <main class="admin__main" id="adminMain">
-          <!-- panes rendered by admin.js -->
-        </main>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <!-- Scripts -->
   <script src="script.js" defer></script>
-  <script src="admin.js" defer></script>
 </body>
 </html>

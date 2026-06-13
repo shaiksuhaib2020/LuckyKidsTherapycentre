@@ -5,6 +5,8 @@
 
 emailjs.init({ publicKey: "PcsO4hQjYh1iTr8GF" });
 
+const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwzuMAD_rSbaTg-Irnzy5w8qt8ZZNet1mGyKMZDfdjd-wH-y8qA9H2bQ4LU6NB0oqmy/exec';
+
 /* -------------------------------------------------------------------------
    1. DATA_CONFIG — edit this object to update the entire site
    ------------------------------------------------------------------------- */
@@ -208,10 +210,6 @@ window.DATA_CONFIG = {
 const $  = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-function safeJSON(str, fallback) {
-  try { return JSON.parse(str); } catch (e) { return fallback; }
-}
-
 function escapeHTML(str = "") {
   return String(str).replace(/[&<>"']/g, m => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -226,59 +224,7 @@ function formatDate(iso) {
 }
 
 /* -------------------------------------------------------------------------
-   3. SETTINGS (overridable via admin)
-   ------------------------------------------------------------------------- */
-const SETTINGS_KEY = "lklc_settings";
-function getSettings() {
-  return safeJSON(localStorage.getItem(SETTINGS_KEY), {}) || {};
-}
-function setSettings(obj) {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(obj));
-}
-function applySettings() {
-  const s = getSettings();
-  const b = window.DATA_CONFIG.business;
-  if (s.phone) b.phone = s.phone;
-  if (s.email) b.email = s.email;
-  if (s.hours) b.hours = s.hours;
-
-  // Patch DOM
-  const phoneEl = $("#contactPhone");
-  if (phoneEl) {
-    phoneEl.textContent = b.phone;
-    phoneEl.href = "tel:" + b.phone.replace(/\s+/g, "");
-  }
-  const emailEl = $("#contactEmail");
-  if (emailEl) {
-    emailEl.textContent = b.email;
-    emailEl.href = "mailto:" + b.email;
-  }
-  const hoursEl = $("#contactHours");
-  if (hoursEl) hoursEl.textContent = b.hours;
-
-  // Founder photo override
-  if (s.founderPhoto) {
-    const fp = $("#founderPhoto");
-    if (fp) {
-      fp.innerHTML = `<img src="${escapeHTML(s.founderPhoto)}" alt="Lakshmi Kolanupaka">`;
-    }
-  }
-
-  // Location address overrides
-  (s.locationAddresses || []).forEach((addr, i) => {
-    if (addr && window.DATA_CONFIG.locations[i]) {
-      window.DATA_CONFIG.locations[i].address = addr;
-    }
-  });
-  (s.locationMaps || []).forEach((url, i) => {
-    if (url && window.DATA_CONFIG.locations[i]) {
-      window.DATA_CONFIG.locations[i].mapsUrl = url;
-    }
-  });
-}
-
-/* -------------------------------------------------------------------------
-   4. RENDERERS — populate sections from DATA_CONFIG
+   3. RENDERERS — populate sections from DATA_CONFIG
    ------------------------------------------------------------------------- */
 
 function renderNav() {
@@ -512,12 +458,6 @@ const EMAILJS_CONFIG = {
   toEmail: "luckykidslearning@gmail.com"
 };
 
-function storeSubmission(payload) {
-  const subs = safeJSON(localStorage.getItem("lklc_submissions"), []) || [];
-  subs.unshift({ ...payload, _ts: new Date().toISOString() });
-  localStorage.setItem("lklc_submissions", JSON.stringify(subs.slice(0, 500)));
-}
-
 function setStatus(el, type, message) {
   if (!el) return;
   el.classList.remove("form-status--success", "form-status--error", "is-visible");
@@ -530,6 +470,23 @@ function setStatus(el, type, message) {
 async function sendViaEmailJS(templateId, params) {
   if (!window.emailjs) throw new Error("EmailJS SDK not loaded");
   return window.emailjs.send(EMAILJS_CONFIG.serviceId, templateId, params);
+}
+
+async function saveToGoogleSheets(formData) {
+  try {
+    await fetch(GOOGLE_SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    });
+    return true;
+  } catch (err) {
+    console.warn('Google Sheets save failed:', err);
+    return false;
+  }
 }
 
 /* -------------------------------------------------------------------------
@@ -721,32 +678,39 @@ function bindContactForm() {
 
     if (!_runFormValidation(cIds)) return;
 
-    const data = Object.fromEntries(new FormData(form));
-    const params = {
-      ...data,
-      to_email: EMAILJS_CONFIG.toEmail,
-      subject: `[LKLC Website] Query from ${data.parent_name || ""}`
+    const formData = {
+      parent_name:      document.getElementById('cParent').value,
+      child_name:       document.getElementById('cChild').value,
+      child_age:        document.getElementById('cAge').value,
+      phone:            document.getElementById('cPhone').value,
+      email:            document.getElementById('cEmail').value,
+      location:         document.getElementById('cLocation').value,
+      how_did_you_hear: document.getElementById('cSource').value,
+      concern:          document.getElementById('cMessage').value
     };
-    storeSubmission({ type: "contact", status: "new", ...data });
 
-    const status = $("#contactStatus");
     const submitBtn = form.querySelector("button[type=submit]");
+    const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
-    setStatus(status, null);
+    submitBtn.textContent = "Sending...";
 
     try {
-      await sendViaEmailJS(EMAILJS_CONFIG.contactTemplateId, params);
-      setStatus(status, "success", "Thanks! We've received your query and will respond shortly.");
+      console.log('Query form EmailJS call triggered', 'template_owe7t99');
+      await emailjs.send('service_qbjf3ec', 'template_owe7t99', formData, 'PcsO4hQjYh1iTr8GF');
+      saveToGoogleSheets(formData);
+      showFormStatus('success', 'Thank you! Your query has been received. We will respond within one business day.');
       form.reset();
       cIds.forEach(function (id) {
         var f = document.getElementById(id);
         if (f) f.classList.remove('field--valid', 'field--invalid');
       });
     } catch (err) {
-      console.warn("EmailJS contact send failed", err);
-      setStatus(status, "success", "We have received your query successfully!");
+      saveToGoogleSheets(formData);
+      showFormStatus('error', 'Something went wrong. Please call us directly or try again.');
+      console.error('Query form EmailJS error:', err);
     } finally {
       submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
     }
   });
 }
@@ -812,16 +776,19 @@ function bindConsultationForm() {
       subject:            "[LKLC] Free Consultation Request — " + document.getElementById("mChild").value + ", Age " + age
     };
 
-    storeSubmission({ type: "consultation", status: "new", ...templateParams });
-
     const submitBtn = form.querySelector("button[type=submit]");
     const originalHTML = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending…";
+    submitBtn.textContent = "Sending...";
 
     emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.adminTemplateId, templateParams)
     .then(function () {
-      showFormStatus("success", "Thank you! Your consultation request has been sent. We will get back to you shortly.");
+      saveToGoogleSheets(templateParams);
+      emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.consultationTemplateId, templateParams)
+      .catch(function (autoReplyError) {
+        console.warn("Parent auto-reply failed (non-critical):", autoReplyError);
+      });
+      showFormStatus("success", "Thank you! Your consultation request has been received. We will contact you within 24 hours.");
       form.reset();
       mIds.forEach(function (id) {
         var f = document.getElementById(id);
@@ -829,15 +796,11 @@ function bindConsultationForm() {
       });
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalHTML;
-
-      emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.consultationTemplateId, templateParams)
-      .catch(function (autoReplyError) {
-        console.warn("Parent auto-reply failed (non-critical):", autoReplyError);
-      });
     })
     .catch(function (adminError) {
       console.error("Admin email failed:", adminError);
-      showFormStatus("error", "Something went wrong. Please try again or contact us directly.");
+      saveToGoogleSheets(templateParams);
+      showFormStatus("error", "Something went wrong. Please call us directly or try again.");
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalHTML;
     });
@@ -952,31 +915,12 @@ function bindMobileMenu() {
 }
 
 /* -------------------------------------------------------------------------
-   12. ADMIN TRIGGER
-   ------------------------------------------------------------------------- */
-function bindAdminTrigger() {
-  const trigger = $("#adminTrigger");
-  if (trigger) {
-    trigger.addEventListener("click", () => {
-      window.LKLC_Admin?.open();
-    });
-  }
-  // ?admin=true URL parameter
-  if (new URLSearchParams(location.search).get("admin") === "true") {
-    setTimeout(() => window.LKLC_Admin?.open(), 200);
-  }
-}
-
-/* -------------------------------------------------------------------------
-   13. INIT
+   12. INIT
    ------------------------------------------------------------------------- */
 function init() {
   // Footer year
   const yr = $("#footerYear");
   if (yr) yr.textContent = new Date().getFullYear();
-
-  // Apply settings overrides
-  applySettings();
 
   // Render sections
   renderNav();
@@ -997,7 +941,6 @@ function init() {
   observeReveals();
   bindCounters();
   bindMobileMenu();
-  bindAdminTrigger();
 
 }
 
@@ -1007,11 +950,3 @@ if (document.readyState === "loading") {
   init();
 }
 
-/* Expose for admin.js cross-file use */
-window.LKLC = {
-  refresh: () => {
-    applySettings();
-    renderLocations();
-  },
-  observeReveals
-};

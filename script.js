@@ -29,21 +29,21 @@ window.DATA_CONFIG = {
   },
 
   nav: [
-    { label: "Home",         href: "#home" },
-    { label: "About",        href: "#about" },
-    { label: "Challenges",   href: "#conditions" },
-    { label: "Therapies",    href: "#therapies" },
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Challenges", href: "#conditions" },
+    { label: "Therapies", href: "#therapies" },
     { label: "NeuroNurture", href: "#neuronurture" },
-    { label: "Contact",      href: "#contact" }
+    { label: "Contact", href: "#contact" }
   ],
 
   trustItems: [
-    { icon: "ph-seal-check",      text: "RCI Certified" },
-    { icon: "ph-graduation-cap",  text: "15+ Years Experience" },
+    { icon: "ph-seal-check", text: "RCI Certified" },
+    { icon: "ph-graduation-cap", text: "15+ Years Experience" },
     { icon: "ph-globe-hemisphere-east", text: "Globally Recognised Methods" },
-    { icon: "ph-map-pin",         text: "3 Centres, Hyderabad" },
-    { icon: "ph-brain",           text: "ASD · ADHD · SPD" },
-    { icon: "ph-users-three",     text: "1:1 & Group Sessions" }
+    { icon: "ph-map-pin", text: "3 Centres, Hyderabad" },
+    { icon: "ph-brain", text: "ASD · ADHD · SPD" },
+    { icon: "ph-users-three", text: "1:1 & Group Sessions" }
   ],
 
   locations: [
@@ -58,9 +58,9 @@ window.DATA_CONFIG = {
       mapsUrl: "https://www.google.com/maps/place/Havya's+Marvel+Residency/@17.3876578,78.3643584,16z/data=!3m1!4b1!4m6!3m5!1s0x3bcb956968460a23:0x749fd0f27c56c92c!8m2!3d17.3876578!4d78.3643584!16s%2Fg%2F11kr9jphpv?entry=ttu&g_ep=EgoyMDI2MDYwOS4wIKXMDSoASAFQAw%3D%3D"
     },
     {
-      name: "Nagaram",
-      address: "Nagaram, Keesara Mandal, Medchal District, Hyderabad, Telangana 500083",
-      mapsUrl: "https://www.google.com/maps/search/Smiles+Foundation+Plot+234+Satyanarayana+Colony+Nagaram+Keesara/@17.4399014,78.5340893,11z?entry=s&sa=X&ved=1t%3A199789"
+      name: "Tirupati",
+      address: "1-63/1 , Srinivasa Puram , Beside Niha Speciality Hospital.",
+      mapsUrl: "https://www.google.com/maps/place/1,+Srinivasapuram,+Tiruchanur,+Kadapa,+Tirupati,+Andhra+Pradesh+517503/data=!4m2!3m1!1s0x3a4d4b99dbbce3e7:0x613bc412cc808816?sa=X&ved=1t:242&ictx=111"
     }
   ],
 
@@ -70,35 +70,35 @@ window.DATA_CONFIG = {
       label: "Neurodevelopmental",
       conditions: [
         { icon: "ph-puzzle-piece", title: "Autism Spectrum Disorder (ASD)", desc: "Comprehensive support for social communication, behavioural and sensory needs across the spectrum." },
-        { icon: "ph-lightning",    title: "ADHD & Attention Difficulties", desc: "Targeted strategies for focus, impulse regulation and executive function." },
-        { icon: "ph-tree-evergreen", title: "Developmental Delays",        desc: "Early intervention pathways that meet your child where they are." }
+        { icon: "ph-lightning", title: "ADHD & Attention Difficulties", desc: "Targeted strategies for focus, impulse regulation and executive function." },
+        { icon: "ph-tree-evergreen", title: "Developmental Delays", desc: "Early intervention pathways that meet your child where they are." }
       ]
     },
     {
       key: "comm",
       label: "Communication",
       conditions: [
-        { icon: "ph-chat-dots",       title: "Speech Delays & Late Talkers", desc: "Personalised therapy to unlock expressive language at every age." },
-        { icon: "ph-circuitry",       title: "Language Processing Disorders", desc: "Build comprehension, sequencing and receptive language skills." },
-        { icon: "ph-users-three",     title: "Social Communication", desc: "Pragmatic language, conversation skills and peer interaction support." }
+        { icon: "ph-chat-dots", title: "Speech Delays & Late Talkers", desc: "Personalised therapy to unlock expressive language at every age." },
+        { icon: "ph-circuitry", title: "Language Processing Disorders", desc: "Build comprehension, sequencing and receptive language skills." },
+        { icon: "ph-users-three", title: "Social Communication", desc: "Pragmatic language, conversation skills and peer interaction support." }
       ]
     },
     {
       key: "learn",
       label: "Learning",
       conditions: [
-        { icon: "ph-book-open-text",  title: "Learning Disabilities", desc: "Specialist instruction for reading, writing and math difficulties." },
-        { icon: "ph-text-aa",         title: "Dyslexia & Dysgraphia", desc: "Structured literacy approaches grounded in current research." },
-        { icon: "ph-exam",            title: "Academic Challenges", desc: "Bridging classroom gaps with one-to-one coaching and accommodations." }
+        { icon: "ph-book-open-text", title: "Learning Disabilities", desc: "Specialist instruction for reading, writing and math difficulties." },
+        { icon: "ph-text-aa", title: "Dyslexia & Dysgraphia", desc: "Structured literacy approaches grounded in current research." },
+        { icon: "ph-exam", title: "Academic Challenges", desc: "Bridging classroom gaps with one-to-one coaching and accommodations." }
       ]
     },
     {
       key: "sensory",
       label: "Sensory & Motor",
       conditions: [
-        { icon: "ph-hand",            title: "Sensory Processing Disorder", desc: "Integration-based therapy in our purpose-built sensory gyms." },
+        { icon: "ph-hand", title: "Sensory Processing Disorder", desc: "Integration-based therapy in our purpose-built sensory gyms." },
         { icon: "ph-person-arms-spread", title: "Fine & Gross Motor Delays", desc: "Strengthen the physical foundations of learning and self-care." },
-        { icon: "ph-bicycle",         title: "Coordination Difficulties", desc: "Balance, body-awareness and motor-planning interventions." }
+        { icon: "ph-bicycle", title: "Coordination Difficulties", desc: "Balance, body-awareness and motor-planning interventions." }
       ]
     }
   ],
@@ -109,10 +109,10 @@ window.DATA_CONFIG = {
       label: "Speech Therapy",
       by: "Speech Therapists",
       therapies: [
-        { icon: "ph-chat-circle-text", name: "Speech Therapy for Autism",          desc: "Functional communication, AAC integration and social language support." },
-        { icon: "ph-lightning",        name: "Speech Therapy for ADHD",             desc: "Pragmatics, attention-aligned strategies and verbal regulation." },
-        { icon: "ph-tree-evergreen",   name: "Speech Therapy for Developmental Delays", desc: "Building expressive and receptive language milestones." },
-        { icon: "ph-microphone-stage", name: "Speech Therapy for Late Talkers",     desc: "Play-based, parent-coached early language stimulation." }
+        { icon: "ph-chat-circle-text", name: "Speech Therapy for Autism", desc: "Functional communication, AAC integration and social language support." },
+        { icon: "ph-lightning", name: "Speech Therapy for ADHD", desc: "Pragmatics, attention-aligned strategies and verbal regulation." },
+        { icon: "ph-tree-evergreen", name: "Speech Therapy for Developmental Delays", desc: "Building expressive and receptive language milestones." },
+        { icon: "ph-microphone-stage", name: "Speech Therapy for Late Talkers", desc: "Play-based, parent-coached early language stimulation." }
       ]
     },
     {
@@ -120,9 +120,9 @@ window.DATA_CONFIG = {
       label: "Occupational Therapy",
       by: "Occupational Therapists",
       therapies: [
-        { icon: "ph-hand",          name: "Sensory Integration",     desc: "Vestibular, proprioceptive and tactile work in our dedicated SI gym." },
+        { icon: "ph-hand", name: "Sensory Integration", desc: "Vestibular, proprioceptive and tactile work in our dedicated SI gym." },
         { icon: "ph-pencil-simple", name: "Fine Motor & Handwriting", desc: "Pencil grip, hand strength and pre-writing skill development." },
-        { icon: "ph-utensils",      name: "Activities of Daily Living", desc: "Dressing, feeding, hygiene and independence-building routines." }
+        { icon: "ph-utensils", name: "Activities of Daily Living", desc: "Dressing, feeding, hygiene and independence-building routines." }
       ]
     },
     {
@@ -130,9 +130,9 @@ window.DATA_CONFIG = {
       label: "Behavioural Therapy",
       by: "Behaviour Analysts",
       therapies: [
-        { icon: "ph-target",      name: "ABA-informed Programmes", desc: "Evidence-based behaviour shaping and skill acquisition." },
-        { icon: "ph-mask-happy",  name: "Emotional Regulation",    desc: "Tools for self-awareness, coping and managing big feelings." },
-        { icon: "ph-handshake",   name: "Parent-Mediated Therapy", desc: "Empowering caregivers to be the most effective intervention." }
+        { icon: "ph-target", name: "ABA-informed Programmes", desc: "Evidence-based behaviour shaping and skill acquisition." },
+        { icon: "ph-mask-happy", name: "Emotional Regulation", desc: "Tools for self-awareness, coping and managing big feelings." },
+        { icon: "ph-handshake", name: "Parent-Mediated Therapy", desc: "Empowering caregivers to be the most effective intervention." }
       ]
     },
     {
@@ -140,8 +140,8 @@ window.DATA_CONFIG = {
       label: "Cognitive Therapy",
       by: "Educational Psychologists",
       therapies: [
-        { icon: "ph-brain",        name: "Executive Function Coaching", desc: "Planning, working memory, organisation and self-monitoring." },
-        { icon: "ph-puzzle-piece", name: "Cognitive Remediation",       desc: "Targeted exercises to strengthen attention and reasoning." }
+        { icon: "ph-brain", name: "Executive Function Coaching", desc: "Planning, working memory, organisation and self-monitoring." },
+        { icon: "ph-puzzle-piece", name: "Cognitive Remediation", desc: "Targeted exercises to strengthen attention and reasoning." }
       ]
     },
     {
@@ -149,7 +149,7 @@ window.DATA_CONFIG = {
       label: "Sensory Integration",
       by: "Certified SI Therapists",
       therapies: [
-        { icon: "ph-circles-three", name: "SI Assessment",   desc: "Comprehensive sensory profile and individualised plan." },
+        { icon: "ph-circles-three", name: "SI Assessment", desc: "Comprehensive sensory profile and individualised plan." },
         { icon: "ph-flying-saucer", name: "Sensory Gym Sessions", desc: "Suspended equipment, regulation rooms and graded challenges." }
       ]
     },
@@ -166,30 +166,30 @@ window.DATA_CONFIG = {
 
   programmes: [
     { name: "Early Intervention", age: "Ages 3–6" },
-    { name: "School Readiness",   age: "Pre-K to Grade 1" },
-    { name: "Academic Skills",    age: "All Grades" },
-    { name: "ASD Programme",      age: "Customised" },
-    { name: "ADHD Programme",     age: "All Ages" },
-    { name: "Speech Therapy",     age: "All Ages" },
-    { name: "Social Skills",      age: "Group Sessions" }
+    { name: "School Readiness", age: "Pre-K to Grade 1" },
+    { name: "Academic Skills", age: "All Grades" },
+    { name: "ASD Programme", age: "Customised" },
+    { name: "ADHD Programme", age: "All Ages" },
+    { name: "Speech Therapy", age: "All Ages" },
+    { name: "Social Skills", age: "Group Sessions" }
   ],
 
   assessments: [
     { title: "Comprehensive Developmental Assessment", desc: "Full developmental profile across cognitive, motor, language and social domains." },
     { title: "Detailed Learning & Academic Evaluation", desc: "Specialised testing for learning difficulties, dyslexia, dysgraphia and dyscalculia." },
-    { title: "Psychometric IQ Testing",                  desc: "Standardised intelligence and ability assessment to inform educational planning." },
-    { title: "Sensory Processing Assessment",            desc: "Sensory profile mapping using validated clinical tools." },
-    { title: "Motor Skills Evaluation",                  desc: "Fine and gross motor assessment using developmental milestones." },
-    { title: "ASD & ADHD Assessments",                   desc: "Diagnostic and screening tools used in clinical decision-making." }
+    { title: "Psychometric IQ Testing", desc: "Standardised intelligence and ability assessment to inform educational planning." },
+    { title: "Sensory Processing Assessment", desc: "Sensory profile mapping using validated clinical tools." },
+    { title: "Motor Skills Evaluation", desc: "Fine and gross motor assessment using developmental milestones." },
+    { title: "ASD & ADHD Assessments", desc: "Diagnostic and screening tools used in clinical decision-making." }
   ],
 
   trainings: [
-    { title: "Parent Support Group Sessions",            desc: "Regular peer-led groups facilitated by our clinical team." },
-    { title: "Advanced Parent Training Workshops",       desc: "Skills-based workshops on managing behaviour, communication and routines." },
-    { title: "School Training",                          desc: "Capacity-building for mainstream schools welcoming neurodivergent learners." },
-    { title: "Advocacy Skills Development",              desc: "Equipping parents to advocate effectively in clinical and educational settings." },
-    { title: "Shadow Teacher Programmes",                desc: "Training and ongoing supervision of one-to-one classroom support staff." },
-    { title: "Therapist Advanced Training",              desc: "Continuing education for our therapist community and external professionals." }
+    { title: "Parent Support Group Sessions", desc: "Regular peer-led groups facilitated by our clinical team." },
+    { title: "Advanced Parent Training Workshops", desc: "Skills-based workshops on managing behaviour, communication and routines." },
+    { title: "School Training", desc: "Capacity-building for mainstream schools welcoming neurodivergent learners." },
+    { title: "Advocacy Skills Development", desc: "Equipping parents to advocate effectively in clinical and educational settings." },
+    { title: "Shadow Teacher Programmes", desc: "Training and ongoing supervision of one-to-one classroom support staff." },
+    { title: "Therapist Advanced Training", desc: "Continuing education for our therapist community and external professionals." }
   ],
 
   activities: [
@@ -207,7 +207,7 @@ window.DATA_CONFIG = {
 /* -------------------------------------------------------------------------
    2. UTILITIES
    ------------------------------------------------------------------------- */
-const $  = (sel, ctx = document) => ctx.querySelector(sel);
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
 function escapeHTML(str = "") {
@@ -230,7 +230,7 @@ function formatDate(iso) {
 function renderNav() {
   const links = window.DATA_CONFIG.nav;
   const desktop = $("#navLinks");
-  const mobile  = $("#mobileLinks");
+  const mobile = $("#mobileLinks");
   if (desktop) {
     desktop.innerHTML = links.map(l =>
       `<li role="none"><a class="nav__link" role="menuitem" href="${l.href}">${escapeHTML(l.label)}</a></li>`
@@ -501,7 +501,7 @@ async function saveToGoogleSheets(formData) {
   document.head.appendChild(style);
 }());
 
-var _nameRe  = /^[a-zA-Z\s'\-]+$/;
+var _nameRe = /^[a-zA-Z\s'\-]+$/;
 var _emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function _getOrCreateError(field) {
@@ -535,40 +535,40 @@ function _markValid(field) {
 }
 
 function _validateSingle(field) {
-  var id   = field.id;
-  var val  = field.value;
+  var id = field.id;
+  var val = field.value;
   var trim = val.trim();
 
   if (id === 'mParent' || id === 'mChild' || id === 'cParent' || id === 'cChild') {
-    if (!trim)               return 'This field is required.';
+    if (!trim) return 'This field is required.';
     if (!_nameRe.test(trim)) return 'Only letters, spaces, hyphens and apostrophes are allowed.';
     return null;
   }
   if (id === 'mDob') {
     if (!trim) return 'Date of birth is required.';
-    var dob   = new Date(val);
+    var dob = new Date(val);
     var today = new Date(); today.setHours(0, 0, 0, 0);
     if (isNaN(dob.getTime())) return 'Please enter a valid date.';
-    if (dob > today)          return 'Date of birth cannot be in the future.';
+    if (dob > today) return 'Date of birth cannot be in the future.';
     var ageYr = (today - dob) / (365.25 * 24 * 3600 * 1000);
-    if (ageYr > 18)           return 'Child must be 18 years old or younger.';
+    if (ageYr > 18) return 'Child must be 18 years old or younger.';
     return null;
   }
   if (id === 'cAge') {
-    if (!trim)               return 'Age is required.';
+    if (!trim) return 'Age is required.';
     if (!/^\d+$/.test(trim)) return 'Age must contain digits only.';
     var n = parseInt(trim, 10);
-    if (n < 1 || n > 18)     return 'Age must be between 1 and 18.';
+    if (n < 1 || n > 18) return 'Age must be between 1 and 18.';
     return null;
   }
   if (id === 'mPhone' || id === 'cPhone') {
-    if (!trim)                  return 'Phone number is required.';
+    if (!trim) return 'Phone number is required.';
     if (!/^\d{10}$/.test(trim)) return 'Phone must be exactly 10 digits.';
-    if (!/^[6-9]/.test(trim))   return 'Phone must start with 6, 7, 8, or 9.';
+    if (!/^[6-9]/.test(trim)) return 'Phone must start with 6, 7, 8, or 9.';
     return null;
   }
   if (id === 'mEmail' || id === 'cEmail') {
-    if (!trim)                return 'Email address is required.';
+    if (!trim) return 'Email address is required.';
     if (!_emailRe.test(trim)) return 'Please enter a valid email address.';
     return null;
   }
@@ -581,7 +581,7 @@ function _validateSingle(field) {
     return null;
   }
   if (id === 'cMessage') {
-    if (!trim)            return 'Please describe your concern or query.';
+    if (!trim) return 'Please describe your concern or query.';
     if (trim.length < 10) return 'Please enter at least 10 characters.';
     return null;
   }
@@ -597,7 +597,7 @@ function _blockNonNameChars(field) {
   });
   field.addEventListener('paste', function (e) {
     e.preventDefault();
-    var text    = (e.clipboardData || window.clipboardData).getData('text');
+    var text = (e.clipboardData || window.clipboardData).getData('text');
     var cleaned = text.replace(/[^a-zA-Z\s'\-]/g, '');
     var s = field.selectionStart, end = field.selectionEnd;
     field.value = field.value.slice(0, s) + cleaned + field.value.slice(end);
@@ -615,7 +615,7 @@ function _blockNonDigits(field) {
   });
   field.addEventListener('paste', function (e) {
     e.preventDefault();
-    var text    = (e.clipboardData || window.clipboardData).getData('text');
+    var text = (e.clipboardData || window.clipboardData).getData('text');
     var cleaned = text.replace(/\D/g, '');
     var s = field.selectionStart, end = field.selectionEnd;
     field.value = field.value.slice(0, s) + cleaned + field.value.slice(end);
@@ -629,7 +629,7 @@ function _addBlurValidation(field) {
   field.addEventListener('blur', function () {
     var err = _validateSingle(field);
     if (err) _showError(field, err);
-    else     _markValid(field);
+    else _markValid(field);
   });
   field.addEventListener('input', function () {
     if (field.classList.contains('field--invalid')) {
@@ -679,14 +679,14 @@ function bindContactForm() {
     if (!_runFormValidation(cIds)) return;
 
     const formData = {
-      parent_name:      document.getElementById('cParent').value,
-      child_name:       document.getElementById('cChild').value,
-      child_age:        document.getElementById('cAge').value,
-      phone:            document.getElementById('cPhone').value,
-      email:            document.getElementById('cEmail').value,
-      location:         document.getElementById('cLocation').value,
+      parent_name: document.getElementById('cParent').value,
+      child_name: document.getElementById('cChild').value,
+      child_age: document.getElementById('cAge').value,
+      phone: document.getElementById('cPhone').value,
+      email: document.getElementById('cEmail').value,
+      location: document.getElementById('cLocation').value,
       how_did_you_hear: document.getElementById('cSource').value,
-      concern:          document.getElementById('cMessage').value
+      concern: document.getElementById('cMessage').value
     };
 
     const submitBtn = form.querySelector("button[type=submit]");
@@ -761,19 +761,19 @@ function bindConsultationForm() {
     const age = dob ? computeAge(dob) : "";
 
     const templateParams = {
-      parent_name:        document.getElementById("mParent").value,
-      child_name:         document.getElementById("mChild").value,
-      child_dob:          dob,
-      child_age:          age,
-      primary_concern:    document.getElementById("mConcern").value,
+      parent_name: document.getElementById("mParent").value,
+      child_name: document.getElementById("mChild").value,
+      child_dob: dob,
+      child_age: age,
+      primary_concern: document.getElementById("mConcern").value,
       preferred_location: document.getElementById("mLocation").value,
-      preferred_time:     document.getElementById("mTime").value,
-      phone:              document.getElementById("mPhone").value,
-      from_email:         document.getElementById("mEmail").value,
-      email:              document.getElementById("mEmail").value,
-      message:            document.getElementById("mNotes").value,
-      to_email:           EMAILJS_CONFIG.toEmail,
-      subject:            "[LKLC] Free Consultation Request — " + document.getElementById("mChild").value + ", Age " + age
+      preferred_time: document.getElementById("mTime").value,
+      phone: document.getElementById("mPhone").value,
+      from_email: document.getElementById("mEmail").value,
+      email: document.getElementById("mEmail").value,
+      message: document.getElementById("mNotes").value,
+      to_email: EMAILJS_CONFIG.toEmail,
+      subject: "[LKLC] Free Consultation Request — " + document.getElementById("mChild").value + ", Age " + age
     };
 
     const submitBtn = form.querySelector("button[type=submit]");
@@ -782,28 +782,28 @@ function bindConsultationForm() {
     submitBtn.textContent = "Sending...";
 
     emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.adminTemplateId, templateParams)
-    .then(function () {
-      saveToGoogleSheets(templateParams);
-      emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.consultationTemplateId, templateParams)
-      .catch(function (autoReplyError) {
-        console.warn("Parent auto-reply failed (non-critical):", autoReplyError);
+      .then(function () {
+        saveToGoogleSheets(templateParams);
+        emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.consultationTemplateId, templateParams)
+          .catch(function (autoReplyError) {
+            console.warn("Parent auto-reply failed (non-critical):", autoReplyError);
+          });
+        showFormStatus("success", "Thank you! Your consultation request has been received. We will contact you within 24 hours.");
+        form.reset();
+        mIds.forEach(function (id) {
+          var f = document.getElementById(id);
+          if (f) f.classList.remove('field--valid', 'field--invalid');
+        });
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHTML;
+      })
+      .catch(function (adminError) {
+        console.error("Admin email failed:", adminError);
+        saveToGoogleSheets(templateParams);
+        showFormStatus("error", "Something went wrong. Please call us directly or try again.");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHTML;
       });
-      showFormStatus("success", "Thank you! Your consultation request has been received. We will contact you within 24 hours.");
-      form.reset();
-      mIds.forEach(function (id) {
-        var f = document.getElementById(id);
-        if (f) f.classList.remove('field--valid', 'field--invalid');
-      });
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalHTML;
-    })
-    .catch(function (adminError) {
-      console.error("Admin email failed:", adminError);
-      saveToGoogleSheets(templateParams);
-      showFormStatus("error", "Something went wrong. Please call us directly or try again.");
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalHTML;
-    });
   });
 }
 
